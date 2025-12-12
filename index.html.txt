@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ragnars Liverpool-side</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --btn: rgba(255,255,255,.14);
+      --btnH: rgba(255,255,255,.22);
+      --good: rgba(120,255,200,.25);
+      --bad: rgba(255,120,120,.22);
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+      --r: 18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(255, 60, 60, .22), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(120, 170, 255, .18), transparent 55%),
+        radial-gradient(800px 500px at 50% 90%, rgba(120, 255, 200, .12), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:1100px; margin:0 auto; padding:22px 18px 70px; }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding: 10px 0 18px;
+    }
+    .brand{ display:flex; gap:10px; align-items:center; }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,80,80,.55), transparent 55%);
+      transform: rotate(12deg);
+    }
+    nav{ display:flex; gap:10px; flex-wrap:wrap; }
+    nav a{
+      padding:9px 12px; border-radius:999px;
+      color: var(--muted);
+      border:1px solid transparent;
+    }
+    nav a:hover{ background: rgba(255,255,255,.06); border-color: var(--line); color: var(--text); }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:14px; align-items:stretch;
+      margin-top: 6px;
+    }
+    @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; } }
+
+    h1{ margin:0 0 10px; font-size: clamp(26px, 4.2vw, 44px); line-height:1.06; }
+    h2{ margin:0; font-size:18px; }
+    p{ margin:0; color: var(--muted); line-height:1.6; }
+
+    .row{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
+    .btn{
+      border:1px solid var(--line);
+      background: var(--btn);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn:hover{ background: var(--btnH); }
+    .btn.primary{ background: rgba(255,255,255,.22); }
+
+    .grid3{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:12px; margin-top: 14px;
+    }
+    @media (max-width: 900px){ .grid3{ grid-template-columns: 1fr; } }
+
+    .mini{
+      padding:12px; border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .mini .num{ font-size: 24px; font-weight: 750; }
+    .mini .lbl{ font-size: 13px; color: var(--muted); }
+
+    .sectionTitle{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    .tag{ font-size:12px; color: var(--muted); border:1px solid var(--line); padding:6px 10px; border-radius: 999px; }
+
+    .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .tab{
+      padding:8px 10px; border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      cursor:pointer;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .tab.active{ background: rgba(255,255,255,.16); color: var(--text); }
+
+    .list{ display:grid; gap:10px; margin-top: 12px; }
+    .item{
+      padding:12px 14px; border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+    }
+    .item b{ display:block; margin-bottom: 2px; }
+    .muted{ color: var(--muted); font-size: 13px; }
+
+    .pill{
+      font-size:12px; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      white-space:nowrap;
+    }
+    .pill.good{ background: var(--good); }
+    .pill.bad{ background: var(--bad); }
+
+    /* Quiz */
+    .qbox{ margin-top: 12px; display:grid; gap:10px; }
+    .answers{ display:grid; gap:8px; margin-top: 8px; }
+    .ans{
+      text-align:left;
+      width:100%;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .ans:hover{ background: rgba(255,255,255,.08); }
+    .ans.correct{ outline: 2px solid rgba(120,255,200,.55); }
+    .ans.wrong{ outline: 2px solid rgba(255,120,120,.55); }
+
+    /* Penalty mini-game */
+    .pitch{
+      margin-top: 12px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: radial-gradient(circle at 50% 20%, rgba(255,255,255,.14), rgba(0,0,0,.18));
+      padding: 14px;
+      position: relative;
+      overflow:hidden;
+      min-height: 210px;
+    }
+    .goal{
+      position:absolute;
+      left: 50%; top: 24px;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 70px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.04);
+    }
+    .keeper{
+      position:absolute;
+      left: 50%; top: 45px;
+      transform: translateX(-50%);
+      width: 54px; height: 26px;
+      border-radius: 999px;
+      background: rgba(120,170,255,.35);
+      border: 1px solid rgba(255,255,255,.22);
+      transition: transform .18s ease;
+    }
+    .ball{
+      position:absolute;
+      left: 50%; bottom: 22px;
+      transform: translateX(-50%);
+      width: 18px; height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      transition: transform .22s ease;
+    }
+    .shootRow{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px; }
+    .tiny{ font-size:12px; color: var(--muted); margin-top: 8px; }
+
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .toast{
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+      background: rgba(0,0,0,.55);
+      border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 999px;
+      color: var(--text); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 99;
+    }
+    .toast.show{ opacity: 1; }
+
+    /* confetti (enkelt) */
+    .confetti{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index: 98;
+    }
+    .confetti i{
+      position:absolute;
+      top: -10px;
+      width: 10px; height: 14px;
+      border-radius: 2px;
+      opacity: .9;
+      animation: fall 1200ms linear forwards;
+    }
+    @keyframes fall{
+      to{ transform: translateY(110vh) rotate(360deg); opacity: 0.95; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:800">Ragnars Liverpool-side</div>
+          <div style="font-size:13px; color: var(--muted)">For Ragnar (8 år) – fotball, fakta og lek</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#klubb">Klubben</a>
+        <a href="#anfield">Anfield</a>
+        <a href="#kamper">Kamper</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#spill">Spill</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Hei Ragnar! 🔴⚽</h1>
+        <p>
+          Velkommen til din helt egen Liverpool-side! Her kan du lære om klubben og stadion,
+          se kamper, ta quiz – og skyte straffe.
+        </p>
+
+        <div class="row">
+          <button class="btn primary" type="button" onclick="scrollToId('quiz')">Start quiz</button>
+          <button class="btn" type="button" onclick="scrollToId('kamper')">Se kamper</button>
+          <button class="btn" id="celebrateBtn" type="button">Feire som på Anfield 🎉</button>
+        </div>
+
+        <div class="grid3">
+          <div class="mini">
+            <div class="num">1892</div>
+            <div class="lbl">Klubben ble startet</div>
+          </div>
+          <div class="mini">
+            <div class="num">Anfield</div>
+            <div class="lbl">Hjemmestadion</div>
+          </div>
+          <div class="mini">
+            <div class="num">6</div>
+            <div class="lbl">European Cups (CL)</div>
+          </div>
+        </div>
+
+        <p class="tiny">Tips: Du kan endre tekst, spørsmål og farger sammen med mamma/pappa.</p>
+      </div>
+
+      <div class="card" id="klubb">
+        <div class="sectionTitle">
+          <h2>Klubben</h2>
+          <span class="tag">Fakta for Ragnar</span>
+        </div>
+
+        <div class="list">
+          <div class="item">
+            <div>
+              <b>Liverpool FC</b>
+              <div class="muted">Kallenavn: “The Reds”</div>
+            </div>
+            <span class="pill">🔴</span>
+          </div>
+
+          <div class="item">
+            <div>
+              <b>Startet i 1892</b>
+              <div class="muted">Liverpool har spilt på Anfield siden starten</div>
+            </div>
+            <span class="pill">📅</span>
+          </div>
+
+          <div class="item">
+            <div>
+              <b>Store trofeer (utvalg)</b>
+              <div class="muted">Premier League/ligatittel: 20 · European Cup/CL: 6</div>
+            </div>
+            <span class="pill">🏆</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="anfield" style="margin-top:14px">
+      <div class="sectionTitle">
+        <h2>Anfield (stadion)</h2>
+        <span class="tag">Hjemmebane</span>
+      </div>
+      <p style="margin-top:10px">
+        Anfield er hjemmebanen til Liverpool. Den har plass til ca. <b>61 276</b> tilskuere.
+      </p>
+
+      <div class="grid3">
+        <div class="mini">
+          <div class="num">61 276</div>
+          <div class="lbl">Seter (kapasitet)</div>
+        </div>
+        <div class="mini">
+          <div class="num">1884</div>
+          <div class="lbl">Stadion åpnet</div>
+        </div>
+        <div class="mini">
+          <div class="num">YNWA</div>
+          <div class="lbl">Kjent sang på kampdag</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="kamper" style="margin-top:14px">
+      <div class="sectionTitle">
+        <h2>Kamper og resultater</h2>
+        <span class="tag" id="dataMode">Demo-data</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Velg visning">
+        <button class="tab active" type="button" data-tab="recent">Siste kamper</button>
+        <button class="tab" type="button" data-tab="next">Neste kamper</button>
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <button class="btn" type="button" id="loadApiBtn">Hent ekte data (API)</button>
+        <button class="btn" type="button" id="useDemoBtn">Bruk demo-data</button>
+      </div>
+
+      <p class="tiny">
+        Ekte data kan hentes via football-data.org (krever gratis API-nøkkel). Hvis du ikke har nøkkel, fungerer siden fint med demo-data.
+      </p>
+
+      <div class="list" id="matchesList"></div>
+    </section>
+
+    <section class="card" id="quiz" style="margin-top:14px">
+      <div class="sectionTitle">
+        <h2>Liverpool-quiz for Ragnar</h2>
+        <span class="tag"><span id="quizScore">0</span> poeng</span>
+      </div>
+
+      <div class="qbox">
+        <div id="qText" style="font-weight:700; font-size:16px"></div>
+        <div class="answers" id="answers"></div>
+
+        <div class="row">
+          <button class="btn primary" type="button" id="nextQBtn">Neste spørsmål</button>
+          <button class="btn" type="button" id="resetQuizBtn">Start på nytt</button>
+        </div>
+
+        <div class="tiny" id="quizHint"></div>
+      </div>
+    </section>
+
+    <section class="card" id="spill" style="margin-top:14px">
+      <div class="sectionTitle">
+        <h2>Mini-spill: Straffespark!</h2>
+        <span class="tag"><span id="penScore">0</span> mål</span>
+      </div>
+
+      <p style="margin-top:10px">Velg hvor du skyter. Keeper prøver å redde!</p>
+
+      <div class="pitch" aria-label="Straffespark spillområde">
+        <div class="goal" aria-hidden="true"></div>
+        <div class="keeper" id="keeper" aria-hidden="true"></div>
+        <div class="ball" id="ball" aria-hidden="true"></div>
+      </div>
+
+      <div class="shootRow">
+        <button class="btn" type="button" data-shot="left">⬅️ Venstre</button>
+        <button class="btn primary" type="button" data-shot="mid">⬆️ Midten</button>
+        <button class="btn" type="button" data-shot="right">➡️ Høyre</button>
+      </div>
+
+      <div class="tiny" id="penMsg">Klar, Ragnar! 😄</div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Laget for Ragnar 🔴
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    // -------------------------
+    // Enkle hjelpefunksjoner
+    // -------------------------
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=>toast.classList.remove("show"), 1700);
+    }
+    function scrollToId(id){
+      document.getElementById(id).scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // -------------------------
+    // Feiring (confetti)
+    // -------------------------
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      const box = document.getElementById("confetti");
+      box.innerHTML = "";
+      const pieces = 40;
+      for(let i=0;i<pieces;i++){
+        const p = document.createElement("i");
+        p.style.left = Math.random()*100 + "vw";
+        p.style.animationDelay = (Math.random()*200) + "ms";
+        p.style.transform = `translateY(0) rotate(${Math.random()*180}deg)`;
+        // tilfeldig farge uten å "styre" palett for mye
+        p.style.background = `hsla(${Math.floor(Math.random()*360)}, 90%, 70%, .95)`;
+        box.appendChild(p);
+      }
+      setTimeout(()=> box.innerHTML="", 1600);
+      showToast("YES Ragnar! 🎉");
+    });
+
+    // -------------------------
+    // Kamper: demo-data
+    // -------------------------
+    const demoRecent = [
+      {when:"09.12", comp:"Champions League", home:"Inter", away:"Liverpool", score:"0–1", note:"Seier 🔥"},
+      {when:"01.12", comp:"Premier League", home:"Liverpool", away:"Everton", score:"2–2", note:"Tett kamp"},
+      {when:"24.11", comp:"Premier League", home:"Arsenal", away:"Liverpool", score:"1–1", note:"Poeng borte"},
+    ];
+    const demoNext = [
+      {when:"14.12", comp:"Premier League", home:"Liverpool", away:"Brighton", score:"—", note:"Neste kamp!"},
+      {when:"18.12", comp:"Premier League", home:"Leeds", away:"Liverpool", score:"—", note:"Bortekamp"},
+      {when:"22.12", comp:"Cup", home:"Liverpool", away:"Southampton", score:"—", note:"Cup-kveld"},
+    ];
+
+    let matchTab = "recent";
+    const matchesList = document.getElementById("matchesList");
+    const dataMode = document.getElementById("dataMode");
+
+    function renderMatches(items){
+      matchesList.innerHTML = "";
+      items.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "item";
+        const left = document.createElement("div");
+        left.innerHTML = `<b>${m.home} vs ${m.away}</b><div class="muted">${m.when} · ${m.comp} · ${m.note || ""}</div>`;
+        const right = document.createElement("span");
+        right.className = "pill " + (m.score.includes("–") && !m.score.includes("—") ? "good" : "");
+        right.textContent = m.score;
+        div.appendChild(left);
+        div.appendChild(right);
+        matchesList.appendChild(div);
+      });
+    }
+
+    function useDemo(){
+      dataMode.textContent = "Demo-data";
+      renderMatches(matchTab === "recent" ? demoRecent : demoNext);
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        matchTab = btn.dataset.tab;
+        useDemo(); // beholder nåværende datamodus hvis demo
+      });
+    });
+
+    document.getElementById("useDemoBtn").addEventListener("click", () => {
+      useDemo();
+      showToast("Bruker demo-data ✅");
+    });
+
+    // -------------------------
+    // Kamper: ekte data via football-data.org (valgfritt)
+    // -------------------------
+    // 1) Lag konto og få token på football-data.org
+    // 2) Lim inn token her:
+    const FOOTBALL_DATA_TOKEN = ""; // <-- legg inn API-nøkkel her (valgfritt)
+
+    async function loadRealData(){
+      if(!FOOTBALL_DATA_TOKEN){
+        showToast("Ingen API-nøkkel lagt inn (bruk demo-data).");
+        return;
+      }
+      try{
+        dataMode.textContent = "Ekte data";
+        // Finn Liverpool via søk
+        const teamRes = await fetch("https://api.football-data.org/v4/teams?name=Liverpool", {
+          headers: { "X-Auth-Token": FOOTBALL_DATA_TOKEN }
+        });
+        if(!teamRes.ok) throw new Error("Team-søk feilet");
+        const teamJson = await teamRes.json();
+        const team = (teamJson.teams || [])[0];
+        if(!team) throw new Error("Fant ikke Liverpool");
+
+        // Hent kamper for laget (siste + neste)
+        const status = matchTab === "recent" ? "FINISHED" : "SCHEDULED";
+        const matchesRes = await fetch(`https://api.football-data.org/v4/teams/${team.id}/matches?status=${status}&limit=10`, {
+          headers: { "X-Auth-Token": FOOTBALL_DATA_TOKEN }
+        });
+        if(!matchesRes.ok) throw new Error("Kamp-hent feilet");
+        const matchesJson = await matchesRes.json();
+        const matches = (matchesJson.matches || []).map(x => {
+          const dt = new Date(x.utcDate);
+          const when = dt.toLocaleDateString("no-NO", { day:"2-digit", month:"2-digit" });
+          const home = x.homeTeam?.name || "Hjemme";
+          const away = x.awayTeam?.name || "Borte";
+          const comp = x.competition?.name || "Turnering";
+          let score = "—";
+          if(x.score?.fullTime && (x.score.fullTime.home != null || x.score.fullTime.away != null)){
+            score = `${x.score.fullTime.home ?? 0}–${x.score.fullTime.away ?? 0}`;
+          }
+          return { when, comp, home, away, score, note: "" };
+        });
+
+        renderMatches(matches.length ? matches : [{when:"", comp:"", home:"Ingen data", away:"akkurat nå", score:"—", note:""}]);
+        showToast("Hentet ekte data ✅");
+      } catch(e){
+        console.error(e);
+        dataMode.textContent = "Demo-data";
+        useDemo();
+        showToast("Klarte ikke hente ekte data (bruker demo).");
+      }
+    }
+
+    document.getElementById("loadApiBtn").addEventListener("click", loadRealData);
+
+    // Start med demo
+    useDemo();
+
+    // -------------------------
+    // Quiz (enkelt, barnevennlig)
+    // -------------------------
+    const quiz = [
+      { q: "Hva heter Liverpool sin hjemmebane?", a: ["Old Trafford", "Anfield", "Camp Nou"], correct: 1, hint:"Hint: Den ligger i Liverpool!" },
+      { q: "Hvilken farge er Liverpool mest kjent for?", a: ["Rød", "Blå", "Gul"], correct: 0, hint:"Hint: 🔴" },
+      { q: "Hva kalles Liverpool ofte?", a: ["The Reds", "The Blues", "The Magpies"], correct: 0, hint:"Hint: Det rimer på 'beds' 😄" },
+      { q: "Hvor mange European Cups/CL har Liverpool vunnet (ifølge klubbens egne sider)?", a: ["2", "6", "10"], correct: 1, hint:"Hint: Et ganske stort tall!" },
+      { q: "Hva er en vanlig fotballkamp-lengde?", a: ["2 x 45 minutter", "3 x 30 minutter", "1 x 90 minutter uten pause"], correct: 0, hint:"Hint: To omganger!" },
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    const qText = document.getElementById("qText");
+    const answers = document.getElementById("answers");
+    const quizScore = document.getElementById("quizScore");
+    const quizHint = document.getElementById("quizHint");
+
+    function renderQ(){
+      const item = quiz[qIndex];
+      qText.textContent = item.q;
+      quizHint.textContent = item.hint || "";
+      answers.innerHTML = "";
+      item.a.forEach((txt, i) => {
+        const b = document.createElement("button");
+        b.className = "ans";
+        b.type = "button";
+        b.textContent = txt;
+        b.addEventListener("click", () => checkAnswer(i, b));
+        answers.appendChild(b);
+      });
+    }
+
+    function checkAnswer(i, btn){
+      const item = quiz[qIndex];
+      const all = Array.from(document.querySelectorAll(".ans"));
+      all.forEach(x => x.disabled = true);
+      if(i === item.correct){
+        btn.classList.add("correct");
+        score += 1;
+        quizScore.textContent = score;
+        showToast("Riktig, Ragnar! ✅");
+        if(score % 3 === 0) document.getElementById("celebrateBtn").click();
+      } else {
+        btn.classList.add("wrong");
+        all[item.correct].classList.add("correct");
+        showToast("Nesten! Prøv neste 😄");
+      }
+    }
+
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      qIndex = (qIndex + 1) % quiz.length;
+      renderQ();
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      qIndex = 0;
+      score = 0;
+      quizScore.textContent = score;
+      renderQ();
+      showToast("Quiz startet på nytt 🔁");
+    });
+
+    renderQ();
+
+    // -------------------------
+    // Mini-spill: Straffespark
+    // -------------------------
+    const keeper = document.getElementById("keeper");
+    const ball = document.getElementById("ball");
+    const penMsg = document.getElementById("penMsg");
+    const penScore = document.getElementById("penScore");
+    let goals = 0;
+    let busy = false;
+
+    function resetPenalty(){
+      keeper.style.transform = "translateX(-50%)";
+      ball.style.transform = "translateX(-50%)";
+    }
+
+    function shoot(dir){
+      if(busy) return;
+      busy = true;
+
+      const keeperDir = ["left","mid","right"][Math.floor(Math.random()*3)];
+
+      // flytt keeper
+      if(keeperDir === "left") keeper.style.transform = "translateX(-140%)";
+      if(keeperDir === "right") keeper.style.transform = "translateX(40%)";
+      if(keeperDir === "mid") keeper.style.transform = "translateX(-50%)";
+
+      // flytt ball
+      if(dir === "left") ball.style.transform = "translate(-140%, -120px)";
+      if(dir === "right") ball.style.transform = "translate(40%, -120px)";
+      if(dir === "mid") ball.style.transform = "translate(-50%, -120px)";
+
+      setTimeout(() => {
+        const goal = (dir !== keeperDir);
+        if(goal){
+          goals += 1;
+          penScore.textContent = goals;
+          penMsg.textContent = "MÅÅÅL! 🔥 Ragnar scorer!";
+          showToast("Mål! ⚽");
+          if(goals % 2 === 0) document.getElementById("celebrateBtn").click();
+        } else {
+          penMsg.textContent = "Å nei! Keeper reddet 😅 Prøv igjen!";
+          showToast("Redning! 🧤");
+        }
+
+        setTimeout(() => {
+          resetPenalty();
+          busy = false;
+        }, 350);
+      }, 260);
+    }
+
+    document.querySelectorAll("[data-shot]").forEach(b => {
+      b.addEventListener("click", () => shoot(b.dataset.shot));
+    });
+
+    resetPenalty();
+  </script>
+</body>
+</html>
